@@ -12,6 +12,9 @@
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <nav class="rail" aria-label="Main">
     <a class="logo" href="index.html" aria-label="Kavya Rajput home">KR</a>
     <div class="nav">
@@ -19,6 +22,7 @@
       <a href="about.html" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>About</span></a>
       <a href="skills.html" class="active" aria-current="page" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg><span>Skills</span></a>
       <a href="projects.html" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Projects</span></a>
+      <a href="certificates.html" aria-label="Certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>Certificates</span></a>
       <a href="contact.html" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
       </div>
     <button class="theme" id="themeBtn" aria-label="Switch light or dark theme">
@@ -37,42 +41,42 @@
         <div class="card">
           <h3>Programming</h3>
         <div class="skill">
-          <div class="skill-top"><span>C++</span><em>Comfortable</em></div>
+          <div class="skill-top"><span>C++</span><em>Comfortable <b class="pct"><span class="count" data-to="70">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="C++: Comfortable"><i style="--level:70%"></i></div>
         </div>
         <div class="skill">
-          <div class="skill-top"><span>Python</span><em>Comfortable</em></div>
+          <div class="skill-top"><span>Python</span><em>Comfortable <b class="pct"><span class="count" data-to="70">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="Python: Comfortable"><i style="--level:70%"></i></div>
         </div>
         </div>
         <div class="card">
           <h3>Web development</h3>
         <div class="skill">
-          <div class="skill-top"><span>HTML</span><em>Strong</em></div>
+          <div class="skill-top"><span>HTML</span><em>Strong <b class="pct"><span class="count" data-to="85">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="HTML: Strong"><i style="--level:85%"></i></div>
         </div>
         <div class="skill">
-          <div class="skill-top"><span>CSS</span><em>Good</em></div>
+          <div class="skill-top"><span>CSS</span><em>Good <b class="pct"><span class="count" data-to="75">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="CSS: Good"><i style="--level:75%"></i></div>
         </div>
         <div class="skill">
-          <div class="skill-top"><span>JavaScript</span><em>Basic</em></div>
+          <div class="skill-top"><span>JavaScript</span><em>Basic <b class="pct"><span class="count" data-to="50">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="JavaScript: Basic"><i style="--level:50%"></i></div>
         </div>
         </div>
         <div class="card">
           <h3>AI and data</h3>
         <div class="skill">
-          <div class="skill-top"><span>Prompting</span><em>Strong</em></div>
+          <div class="skill-top"><span>Prompting</span><em>Strong <b class="pct"><span class="count" data-to="80">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="Prompting: Strong"><i style="--level:80%"></i></div>
         </div>
         <div class="skill">
-          <div class="skill-top"><span>Data science</span><em>Learning</em></div>
+          <div class="skill-top"><span>Data science</span><em>Learning <b class="pct"><span class="count" data-to="30">0</span>%</b></em></div>
           <div class="bar" role="img" aria-label="Data science: Learning"><i style="--level:30%"></i></div>
         </div>
         </div>
       </div>
-      <div class="portrait"><img src="images/avatar-skills.svg" alt="Illustrated avatar of Kavya surrounded by code symbols"></div>
+      <div class="portrait"><img src="images/avatar-skills.svg" alt="Professional portrait avatar"></div>
     </section>
     <footer>&copy; 2026 Kavya Rajput. B.Tech CSE, Chameli Devi Group of Institutions.</footer>
   </main>

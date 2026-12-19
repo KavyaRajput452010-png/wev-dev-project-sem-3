@@ -84,4 +84,93 @@ var MY_EMAIL = "your-email@example.com";
       form.reset();
     });
   }
+
+  /* 6. Click a certificate to view it larger */
+  document.querySelectorAll(".cert-img").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = document.createElement("div");
+      box.className = "lightbox";
+      box.innerHTML = '<img src="' + btn.getAttribute("data-full") + '" alt="Certificate">';
+      function close() { box.remove(); document.removeEventListener("keydown", onKey); }
+      function onKey(e) { if (e.key === "Escape") close(); }
+      box.addEventListener("click", close);
+      document.addEventListener("keydown", onKey);
+      document.body.appendChild(box);
+    });
+  });
+
+  /* 7. Scroll progress bar */
+  var bar = document.querySelector(".progress");
+  function updateProgress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", updateProgress);
+  updateProgress();
+
+  /* 8. Reveal cards and headings as they scroll into view */
+  var items = document.querySelectorAll(".section-head, .card, .project, .cert, .portrait");
+  items.forEach(function (el, i) {
+    el.classList.add("reveal");
+    el.style.setProperty("--d", (i % 4) * 0.12 + "s");
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var el = en.target;
+          el.classList.add("in");
+          io.unobserve(el);
+          // after the reveal finishes, remove the helper classes so hover effects work normally
+          el.addEventListener("transitionend", function done(ev) {
+            if (ev.propertyName === "opacity") {
+              el.classList.remove("reveal", "in");
+              el.style.removeProperty("--d");
+              el.removeEventListener("transitionend", done);
+            }
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* 9. Avatar tilts toward the mouse (home page) */
+  var stage = document.querySelector(".stage");
+  if (stage) {
+    var img = stage.querySelector("img");
+    stage.addEventListener("mousemove", function (e) {
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      img.style.transform = "perspective(700px) rotateY(" + x * 14 + "deg) rotateX(" + -y * 14 + "deg) scale(1.03)";
+    });
+    stage.addEventListener("mouseleave", function () { img.style.transform = ""; });
+  }
+
+  /* 10. Soft glow that follows the mouse */
+  var glow = document.querySelector(".cursor-glow");
+  if (glow) {
+    window.addEventListener("mousemove", function (e) {
+      glow.style.opacity = 1;
+      glow.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+    });
+  }
+
+  /* 11. Count the skill percentages up from 0 */
+  var counters = document.querySelectorAll(".count");
+  if (counters.length) {
+    setTimeout(function () {
+      counters.forEach(function (el) {
+        var target = parseInt(el.getAttribute("data-to"), 10), n = 0;
+        var timer = setInterval(function () {
+          n += 2;
+          if (n >= target) { n = target; clearInterval(timer); }
+          el.textContent = n;
+        }, 22);
+      });
+    }, 450);
+  }
 })();
