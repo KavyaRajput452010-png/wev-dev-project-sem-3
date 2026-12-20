@@ -150,3 +150,87 @@ footer{margin:56px 0 0;color:var(--muted);font-size:14px}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .bar i{width:var(--level)}
 }
+
+/* ===== Additions: social icons, resume, certificates, compact contact ===== */
+.btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.btn.sm{padding:10px 20px;font-size:15px}
+.social{display:flex;gap:12px;margin-top:22px}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--surface);
+  color:var(--ink);transition:transform .2s,background .2s,color .2s,border-color .2s}
+.social a svg{width:22px;height:22px;fill:currentColor}
+.social a:hover{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);transform:translateY(-3px)}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cert{padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .3s,box-shadow .3s}
+.cert:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(28,27,51,.14)}
+.cert-img{border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;margin-bottom:8px}
+.cert-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.meta{color:var(--muted);font-size:15px}
+.lightbox{position:fixed;inset:0;background:rgba(20,19,42,.82);display:grid;place-items:center;z-index:50;padding:24px;cursor:zoom-out;animation:fade .25s both}
+.lightbox img{max-width:min(92vw,900px);max-height:86vh;border-radius:12px;background:#fff}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* compact contact */
+.compact-head{margin-bottom:22px}
+.compact-head h2{margin-bottom:4px}
+.contact-grid.compact{grid-template-columns:240px 1fr;gap:28px;max-width:860px}
+.portrait.small{width:150px;margin:0 0 14px}
+.contact-side .links{margin:0 0 16px;gap:8px}
+.links li{display:flex;align-items:center;gap:10px;font-size:15px}
+.links a{display:flex;align-items:center;gap:10px}
+.ico{width:20px;height:20px;display:inline-grid;place-items:center;color:var(--primary)}
+.ico svg{width:20px;height:20px;fill:currentColor}
+.form-compact{padding:20px;gap:12px}
+.form-compact label{font-size:15px;gap:4px}
+.form-compact input,.form-compact textarea{padding:9px 12px;font-size:16px}
+.form-compact textarea{min-height:0;resize:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-compact .error{min-height:1em;font-size:13px}
+.form-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.form-foot .form-note{margin:0}
+@media (max-width:860px){.contact-grid.compact{grid-template-columns:1fr}.contact-side{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.portrait.small{margin:0}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+
+/* ===== Extra animations (v3) ===== */
+/* scroll progress bar at the top */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--primary),var(--accent),var(--sun));z-index:60;transition:width .1s linear}
+/* soft floating colour orbs behind the page */
+.orbs{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 18s ease-in-out infinite}
+.orbs i:nth-child(1){width:380px;height:380px;background:var(--primary);top:-100px;right:8%}
+.orbs i:nth-child(2){width:320px;height:320px;background:var(--accent);bottom:-90px;left:20%;animation-delay:-6s}
+.orbs i:nth-child(3){width:260px;height:260px;background:var(--sun);top:45%;right:-60px;animation-delay:-12s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-50px,40px) scale(1.12)}66%{transform:translate(40px,-30px) scale(.94)}}
+/* glow that follows the mouse (desktop only) */
+.cursor-glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(75,63,214,.16),transparent 65%);opacity:0;transition:opacity .3s}
+@media (pointer:coarse){.cursor-glow{display:none}}
+/* hero name: words rise one after another */
+.word{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.14s + .25s)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(2deg)}to{opacity:1;transform:none}}
+.hello,.typed-line,.hero .lead,.hero .actions,.hero .social{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hello{animation-delay:.1s}.typed-line{animation-delay:.5s}.hero .lead{animation-delay:.65s}.hero .actions{animation-delay:.8s}.hero .social{animation-delay:.95s}
+/* rotating dashed ring around the avatar */
+.stage::before{content:"";position:absolute;inset:-3%;border-radius:50%;border:2px dashed var(--primary);opacity:.35;animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage img{transition:transform .2s ease-out;will-change:transform}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* shine sweep on primary buttons */
+.btn{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.primary:hover::after{left:130%}
+/* active nav icon pulse + bouncing hover */
+.nav a.active{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(75,63,214,.45)}70%,100%{box-shadow:0 0 0 14px rgba(75,63,214,0)}}
+.nav a:hover svg{animation:wiggle .5s}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+/* skill percentage */
+.pct{color:var(--primary);font-family:var(--font-head);margin-left:6px}
+/* chips and avatars on hover */
+.chip{transition:background .2s,color .2s}
+.chip:hover{background:var(--primary);color:var(--primary-ink)}
+.portrait{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.portrait:hover{transform:scale(1.04) rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.progress,.orbs i,.cursor-glow{display:none}}
